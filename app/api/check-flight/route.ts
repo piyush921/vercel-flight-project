@@ -2,7 +2,7 @@ export async function GET() {
   const flightIata = "AA100";
 
   const response = await fetch(
-    `https://api.aviationstack.com/v1/flights?access_key=${process.env.AVIATIONSTACK_API_KEY}&flight_iata=${flightIata}`
+    `https://api.aviationstack.com/v1/flights?access_key=6e2c49938997ad9be87cb7ad72767f5b&flight_iata=${flightIata}`
   );
 
   const json = await response.json();
@@ -24,7 +24,7 @@ export async function GET() {
   );
 
   if (delay > 0) {
-    await fetch(process.env.SLACK_WEBHOOK_URL!, {
+    await fetch("https://hooks.slack.com/services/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", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
